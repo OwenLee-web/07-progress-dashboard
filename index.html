@@ -209,11 +209,11 @@
     <header class="header">
       <div class="title-area">
         <h1>07《其實我想說》工程進度儀表板</h1>
-        <p>資料基準：2026-12-17 13:24（Asia/Taipei）｜目標上線日：2026-12-30｜每 10 分鐘更新口徑</p>
+        <p>資料基準：2026-12-17 14:15（Asia/Taipei）｜目標上線日：2026-12-30｜每 10 分鐘更新口徑</p>
       </div>
       <div class="live-pill">
         <span class="dot"></span>
-        <span>衝刺工程進行中（W07-01 待驗收）</span>
+        <span>衝刺工程進行中（W07-01 整包尚未通過）</span>
       </div>
     </header>
 
@@ -242,7 +242,7 @@
       <div class="card">
         <div class="kpi-label">已交付待驗收工作包</div>
         <div class="kpi-value brand">1 / 10</div>
-        <div class="kpi-sub">W07-01 三端（E1/E2/E3）均已交件</div>
+        <div class="kpi-sub">W07-01 整包尚未通過（E1/E2 附缺陷、E3 待實跑）</div>
       </div>
       <div class="card">
         <div class="kpi-label">已驗收結案指令</div>
@@ -264,7 +264,7 @@
     <section class="card" style="overflow-x:auto;">
       <div class="section-title">
         <span>知妍三端（E1／E2／E3）當前狀態</span>
-        <span class="badge b-pending">待澄心獨立重現與 X4 跨端對照</span>
+        <span class="badge b-pending">W07-01 驗收結論：整包尚未通過</span>
       </div>
       <table>
         <thead>
@@ -283,23 +283,23 @@
             <td>前台會員殼（Next.js）</td>
             <td>W07-01 候選 v001</td>
             <td>12:58</td>
-            <td><span class="badge b-pending">已交付待驗收</span></td>
-            <td>150 題中主責/協作 115 題（首包 5 題）；build/TS 0 錯、89+46 PASS；待真實 Safari/軟鍵盤與澄心複驗。</td>
+            <td><span class="badge b-pending">靜態通過附缺陷</span></td>
+            <td>150 題中主責/協作 115 題（首包 5 題）；build/TS 0 錯；測試案例分批列示：003 首包 89 案例、004 增補 46 案例（與首包部分重疊，不相加；明確新增 17、部分重疊增加斷言 25、近乎重複 4，不重複可稽核數 106–131）；待真實 Safari/軟鍵盤與缺陷修正。</td>
           </tr>
           <tr>
             <td><strong>E2（二號）</strong></td>
             <td>後台管理殼（ADMIN）</td>
             <td>W07-01 候選 v0.2</td>
             <td>13:07</td>
-            <td><span class="badge b-pending">已交付待驗收</span></td>
-            <td>已修 390px 溢出與 503 重讀鎖；單元 7/7、瀏覽器 20/20、40 張 PNG；待正式 RBAC/DB 與澄心複驗。</td>
+            <td><span class="badge b-pending">靜態通過附缺陷</span></td>
+            <td>已修 390px 溢出與 503 重讀鎖；單元 7/7、瀏覽器 20/20、40 張 PNG；待正式 RBAC/DB 與缺陷修正。</td>
           </tr>
           <tr>
             <td><strong>E3（三號）</strong></td>
             <td>資料庫、API 與整合</td>
             <td>W07-01 候選 v0.2</td>
             <td>13:00</td>
-            <td><span class="badge b-pending">已交付待驗收</span></td>
+            <td><span class="badge b-pending">待實跑</span></td>
             <td>Node 11/11、原生 PG SQL 10 斷言、PGlite 物理備份還原 PASS；缺 Docker（exit 69），真三服務未測。</td>
           </tr>
         </tbody>
@@ -341,7 +341,7 @@
     </section>
 
     <div class="footer-note">
-      07《其實我想說》工程進度儀表板 v1.0｜依《執行中工程敘述-07衝刺工程-知妍三端.md》與 E1/E2/E3 最新交付索引彙整
+      07《其實我想說》工程進度儀表板 v1.1（依 QC-007 修正 E1 測試案例表達口徑）｜依《執行中工程敘述-07衝刺工程-知妍三端.md》與 E1/E2/E3 最新交付索引彙整
     </div>
   </div>
 </body>
