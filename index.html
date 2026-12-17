@@ -20,6 +20,8 @@
       --amber-soft: #FFFBEB;
       --slate: #475569;
       --slate-soft: #F1F5F9;
+      --blue: #1D4ED8;
+      --blue-soft: #EFF6FF;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -62,9 +64,9 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      background: var(--brand-soft);
-      color: var(--brand-deep);
-      border: 1px solid #E9D5FF;
+      background: var(--green-soft);
+      color: var(--green);
+      border: 1px solid #A7F3D0;
       border-radius: 999px;
       padding: 5px 12px;
       font-size: 12px;
@@ -74,7 +76,7 @@
       width: 8px;
       height: 8px;
       border-radius: 999px;
-      background: var(--brand);
+      background: var(--green);
     }
     .grid-kpi {
       display: grid;
@@ -99,6 +101,8 @@
       line-height: 1.1;
     }
     .kpi-value.brand { color: var(--brand); }
+    .kpi-value.green { color: var(--green); }
+    .kpi-value.blue { color: var(--blue); }
     .kpi-sub {
       font-size: 11px;
       color: var(--muted);
@@ -126,12 +130,16 @@
       background: #E5E7EB;
       border-radius: 999px;
       overflow: hidden;
-      position: relative;
+      display: flex;
     }
-    .bar-fill {
+    .bar-fill-done {
       height: 100%;
-      background: linear-gradient(90deg, #B565A7 0%, #C084FC 100%);
-      border-radius: 999px;
+      background: var(--green);
+      transition: width 0.4s ease;
+    }
+    .bar-fill-doing {
+      height: 100%;
+      background: linear-gradient(90deg, #B565A7 0%, #60A5FA 100%);
       transition: width 0.4s ease;
     }
     .bar-note {
@@ -151,6 +159,7 @@
       white-space: nowrap;
     }
     .b-pending { background: var(--amber-soft); color: var(--amber); border: 1px solid #FDE68A; }
+    .b-doing { background: var(--blue-soft); color: var(--blue); border: 1px solid #BFDBFE; }
     .b-todo { background: var(--slate-soft); color: var(--slate); border: 1px solid #CBD5E1; }
     .b-done { background: var(--green-soft); color: var(--green); border: 1px solid #A7F3D0; }
     .section-title {
@@ -191,9 +200,14 @@
       vertical-align: middle;
       margin-right: 6px;
     }
-    .mini-fill {
+    .mini-fill-done {
       height: 100%;
-      background: var(--brand);
+      background: var(--green);
+      border-radius: 999px;
+    }
+    .mini-fill-doing {
+      height: 100%;
+      background: var(--blue);
       border-radius: 999px;
     }
     .footer-note {
@@ -209,11 +223,11 @@
     <header class="header">
       <div class="title-area">
         <h1>07《其實我想說》工程進度儀表板</h1>
-        <p>資料基準：2026-12-17 14:15（Asia/Taipei）｜目標上線日：2026-12-30｜每 10 分鐘更新口徑</p>
+        <p>資料基準：2026-12-17 15:15（Asia/Taipei）｜目標上線日：2026-12-30｜每 10 分鐘更新口徑</p>
       </div>
       <div class="live-pill">
         <span class="dot"></span>
-        <span>衝刺工程進行中（W07-01 整包尚未通過）</span>
+        <span>W07-01 驗收通過（附保留）｜W07-02 施工中</span>
       </div>
     </header>
 
@@ -221,86 +235,83 @@
       <div class="bar-head">
         <div>
           <strong style="font-size:15px;">全案完工進度（依 150 個唯一題號）</strong>
-          <div style="font-size:12px;color:#6B7280;margin-top:2px;">嚴格區分「澄心獨立驗收通過（0%）」與「已交付待驗收之題目（6.7%）」</div>
+          <div style="font-size:12px;color:#6B7280;margin-top:2px;">嚴格區分「正式驗收通過（6.7%）」、「施工中（12.7%）」與「待派工（80.7%）」</div>
         </div>
         <div style="text-align:right;">
-          <span style="font-size:32px;font-weight:800;color:#B565A7;">6.7%</span>
-          <span style="font-size:12px;color:#6B7280;display:block;">已交付待驗收 10 / 150 題</span>
+          <span style="font-size:32px;font-weight:800;color:#047857;">6.7%</span>
+          <span style="font-size:12px;color:#6B7280;display:block;">正式驗收通過 10 / 150 題</span>
         </div>
       </div>
-      <div class="bar-track" aria-label="已交付待驗收進度 6.7%">
-        <div class="bar-fill" style="width: 6.7%;"></div>
+      <div class="bar-track" aria-label="正式驗收通過 6.7%，施工中 12.7%">
+        <div class="bar-fill-done" style="width: 6.7%;"></div>
+        <div class="bar-fill-doing" style="width: 12.7%;"></div>
       </div>
       <div class="bar-note">
-        <span>● <strong>正式驗收通過（DONE）</strong>：0 / 150 題（0.0%）</span>
-        <span>● <strong>已交付待驗收（W07-01）</strong>：10 / 150 題（6.7%）</span>
-        <span>● <strong>後續待派工（W07-02～W07-10）</strong>：140 / 150 題（93.3%）</span>
+        <span><strong style="color:#047857;">● 正式驗收通過（DONE）</strong>：10 / 150 題（6.7%）— W07-01 附保留</span>
+        <span><strong style="color:#1D4ED8;">● 施工中（W07-02）</strong>：19 / 150 題（12.7%）— 14:59 已續派三端</span>
+        <span><strong style="color:#475569;">● 後續待派工（W07-03～W07-10）</strong>：121 / 150 題（80.7%）</span>
       </div>
     </section>
 
     <section class="grid-kpi">
       <div class="card">
-        <div class="kpi-label">已交付待驗收工作包</div>
-        <div class="kpi-value brand">1 / 10</div>
-        <div class="kpi-sub">W07-01 整包尚未通過（E1/E2 附缺陷、E3 待實跑）</div>
+        <div class="kpi-label">已驗收通過工作包</div>
+        <div class="kpi-value green">1 / 10</div>
+        <div class="kpi-sub">W07-01 首包驗收通過（附保留）</div>
       </div>
       <div class="card">
-        <div class="kpi-label">已驗收結案指令</div>
-        <div class="kpi-value">1 份</div>
-        <div class="kpi-sub">GIL-001 身分驗證完成；GIL-002~004 待驗</div>
+        <div class="kpi-label">當前施工中工作包</div>
+        <div class="kpi-value blue">1 / 10</div>
+        <div class="kpi-sub">W07-02 三端均已簽收施工中</div>
       </div>
       <div class="card">
-        <div class="kpi-label">目前關鍵阻塞</div>
-        <div class="kpi-value" style="color:#B45309;">1 項</div>
-        <div class="kpi-sub">E3 環境缺 Docker（真三服務未實跑）</div>
+        <div class="kpi-label">待辦追蹤 / 環境阻塞</div>
+        <div class="kpi-value" style="color:#B45309;">3 項</div>
+        <div class="kpi-sub">E1/E2 缺 Chromium、E3 缺 Docker、QC-003/004</div>
       </div>
       <div class="card">
         <div class="kpi-label">距離 12/30 目標</div>
         <div class="kpi-value">13 天</div>
-        <div class="kpi-sub">由林澄心 5 分鐘／10 分鐘排程監控</div>
+        <div class="kpi-sub">由林澄心 10 分鐘排程持續同步</div>
       </div>
     </section>
 
     <section class="card" style="overflow-x:auto;">
       <div class="section-title">
         <span>知妍三端（E1／E2／E3）當前狀態</span>
-        <span class="badge b-pending">W07-01 驗收結論：整包尚未通過</span>
+        <span class="badge b-doing">W07-02 施工中（14:59 續派）</span>
       </div>
       <table>
         <thead>
           <tr>
             <th>工程端</th>
             <th>負責範圍</th>
-            <th>當前單元與版本</th>
-            <th>最後實質推進</th>
+            <th>當前單元</th>
             <th>狀態</th>
-            <th>重點成果與缺口</th>
+            <th>重點進度與備註</th>
           </tr>
         </thead>
         <tbody>
           <tr>
             <td><strong>E1（一號）</strong></td>
             <td>前台會員殼（Next.js）</td>
-            <td>W07-01 候選 v001</td>
-            <td>12:58</td>
-            <td><span class="badge b-pending">靜態通過附缺陷</span></td>
-            <td>150 題中主責/協作 115 題（首包 5 題）；build/TS 0 錯；測試案例分批列示：003 首包 89 案例、004 增補 46 案例（與首包部分重疊，不相加；明確新增 17、部分重疊增加斷言 25、近乎重複 4，不重複可稽核數 106–131）；待真實 Safari/軟鍵盤與缺陷修正。</td>
+            <td>W07-02</td>
+            <td><span class="badge b-doing">施工中</span></td>
+            <td>已簽收施工，主要介面完成、型別與建置及 15 個測例通過；估 20–30 分鐘交付。環境缺 Chromium，五尺寸渲染待補。W07-01 首包（89 案例＋004 增補 46 案例，不重複可稽核數 106–131）已附保留通過。</td>
           </tr>
           <tr>
             <td><strong>E2（二號）</strong></td>
             <td>後台管理殼（ADMIN）</td>
-            <td>W07-01 候選 v0.2</td>
-            <td>13:07</td>
-            <td><span class="badge b-pending">靜態通過附缺陷</span></td>
-            <td>已修 390px 溢出與 503 重讀鎖；單元 7/7、瀏覽器 20/20、40 張 PNG；待正式 RBAC/DB 與缺陷修正。</td>
+            <td>W07-02</td>
+            <td><span class="badge b-doing">施工中</span></td>
+            <td>已簽收施工，建置、單元 12/12、HTTP 167/167、SSR 11/11 通過；15:15 已先上傳 4 份產物，待補交索引。環境缺 Chromium，五尺寸渲染待補。</td>
           </tr>
           <tr>
             <td><strong>E3（三號）</strong></td>
             <td>資料庫、API 與整合</td>
-            <td>W07-01 候選 v0.2</td>
-            <td>13:00</td>
-            <td><span class="badge b-pending">待實跑</span></td>
-            <td>Node 11/11、原生 PG SQL 10 斷言、PGlite 物理備份還原 PASS；缺 Docker（exit 69），真三服務未測。</td>
+            <td>W07-02</td>
+            <td><span class="badge b-doing">施工中</span></td>
+            <td>已簽收施工，唯讀契約已於 15:06 先交，預估 15:20 前交付候選與索引。環境缺 Docker（目前用真 binary 等效通過，compose 待後續環境補測）。</td>
           </tr>
         </tbody>
       </table>
@@ -317,31 +328,36 @@
             <th>工作包</th>
             <th>題目數</th>
             <th>目前狀態</th>
-            <th>交付進度</th>
+            <th>進度</th>
           </tr>
         </thead>
         <tbody>
           <tr>
             <td><strong>W07-01</strong>（首包骨架、契約、殼與隔離）</td>
             <td>10 題</td>
-            <td><span class="badge b-pending">已交付待驗收</span></td>
-            <td><span class="mini-bar"><span class="mini-fill" style="width:100%;"></span></span>100%（待驗）</td>
+            <td><span class="badge b-done">驗收通過（附保留）</span></td>
+            <td><span class="mini-bar"><span class="mini-fill-done" style="width:100%;"></span></span>100%</td>
           </tr>
-          <tr><td><strong>W07-02</strong></td><td>19 題</td><td><span class="badge b-todo">待派工</span></td><td><span class="mini-bar"><span class="mini-fill" style="width:0%;"></span></span>0%</td></tr>
-          <tr><td><strong>W07-03</strong></td><td>18 題</td><td><span class="badge b-todo">待派工</span></td><td><span class="mini-bar"><span class="mini-fill" style="width:0%;"></span></span>0%</td></tr>
-          <tr><td><strong>W07-04</strong></td><td>16 題</td><td><span class="badge b-todo">待派工</span></td><td><span class="mini-bar"><span class="mini-fill" style="width:0%;"></span></span>0%</td></tr>
-          <tr><td><strong>W07-05</strong></td><td>16 題</td><td><span class="badge b-todo">待派工</span></td><td><span class="mini-bar"><span class="mini-fill" style="width:0%;"></span></span>0%</td></tr>
-          <tr><td><strong>W07-06</strong></td><td>5 題</td><td><span class="badge b-todo">待派工</span></td><td><span class="mini-bar"><span class="mini-fill" style="width:0%;"></span></span>0%</td></tr>
-          <tr><td><strong>W07-07</strong></td><td>4 題</td><td><span class="badge b-todo">待派工</span></td><td><span class="mini-bar"><span class="mini-fill" style="width:0%;"></span></span>0%</td></tr>
-          <tr><td><strong>W07-08</strong></td><td>18 題</td><td><span class="badge b-todo">待派工</span></td><td><span class="mini-bar"><span class="mini-fill" style="width:0%;"></span></span>0%</td></tr>
-          <tr><td><strong>W07-09</strong></td><td>39 題</td><td><span class="badge b-todo">待派工</span></td><td><span class="mini-bar"><span class="mini-fill" style="width:0%;"></span></span>0%</td></tr>
-          <tr><td><strong>W07-10</strong></td><td>5 題</td><td><span class="badge b-todo">待派工</span></td><td><span class="mini-bar"><span class="mini-fill" style="width:0%;"></span></span>0%</td></tr>
+          <tr>
+            <td><strong>W07-02</strong></td>
+            <td>19 題</td>
+            <td><span class="badge b-doing">施工中</span></td>
+            <td><span class="mini-bar"><span class="mini-fill-doing" style="width:55%;"></span></span>施工推進中</td>
+          </tr>
+          <tr><td><strong>W07-03</strong></td><td>18 題</td><td><span class="badge b-todo">待派工</span></td><td><span class="mini-bar"><span class="mini-fill-done" style="width:0%;"></span></span>0%</td></tr>
+          <tr><td><strong>W07-04</strong></td><td>16 題</td><td><span class="badge b-todo">待派工</span></td><td><span class="mini-bar"><span class="mini-fill-done" style="width:0%;"></span></span>0%</td></tr>
+          <tr><td><strong>W07-05</strong></td><td>16 題</td><td><span class="badge b-todo">待派工</span></td><td><span class="mini-bar"><span class="mini-fill-done" style="width:0%;"></span></span>0%</td></tr>
+          <tr><td><strong>W07-06</strong></td><td>5 題</td><td><span class="badge b-todo">待派工</span></td><td><span class="mini-bar"><span class="mini-fill-done" style="width:0%;"></span></span>0%</td></tr>
+          <tr><td><strong>W07-07</strong></td><td>4 題</td><td><span class="badge b-todo">待派工</span></td><td><span class="mini-bar"><span class="mini-fill-done" style="width:0%;"></span></span>0%</td></tr>
+          <tr><td><strong>W07-08</strong></td><td>18 題</td><td><span class="badge b-todo">待派工</span></td><td><span class="mini-bar"><span class="mini-fill-done" style="width:0%;"></span></span>0%</td></tr>
+          <tr><td><strong>W07-09</strong></td><td>39 題</td><td><span class="badge b-todo">待派工</span></td><td><span class="mini-bar"><span class="mini-fill-done" style="width:0%;"></span></span>0%</td></tr>
+          <tr><td><strong>W07-10</strong></td><td>5 題</td><td><span class="badge b-todo">待派工</span></td><td><span class="mini-bar"><span class="mini-fill-done" style="width:0%;"></span></span>0%</td></tr>
         </tbody>
       </table>
     </section>
 
     <div class="footer-note">
-      07《其實我想說》工程進度儀表板 v1.1（依 QC-007 修正 E1 測試案例表達口徑）｜依《執行中工程敘述-07衝刺工程-知妍三端.md》與 E1/E2/E3 最新交付索引彙整
+      07《其實我想說》工程進度儀表板 v1.2（基準 2026-12-17 15:15）｜依《07-工程進度-儀表板同步.md》與《執行中工程敘述-07衝刺工程-知妍三端.md》更新
     </div>
   </div>
 </body>
