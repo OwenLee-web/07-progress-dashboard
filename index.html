@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>07《其實我想說》工程進度儀表板</title>
+  <style>
+    :root {
+      --bg: #F9FAFB;
+      --card: #FFFFFF;
+      --ink: #1F2937;
+      --muted: #6B7280;
+      --line: #E5E7EB;
+      --brand: #B565A7;
+      --brand-soft: #F8F0F7;
+      --brand-deep: #9E5291;
+      --green: #047857;
+      --green-soft: #ECFDF5;
+      --amber: #B45309;
+      --amber-soft: #FFFBEB;
+      --slate: #475569;
+      --slate-soft: #F1F5F9;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
+      font-size: 14px;
+      line-height: 1.55;
+      padding: 20px 16px 48px;
+    }
+    .wrap {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .header {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .title-area h1 {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+    .title-area p {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+    .live-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--brand-soft);
+      color: var(--brand-deep);
+      border: 1px solid #E9D5FF;
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--brand);
+    }
+    .grid-kpi {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 18px;
+    }
+    .kpi-label {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .kpi-value {
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--ink);
+      line-height: 1.1;
+    }
+    .kpi-value.brand { color: var(--brand); }
+    .kpi-sub {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+    .hero-bar-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .bar-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .bar-track {
+      width: 100%;
+      height: 18px;
+      background: #E5E7EB;
+      border-radius: 999px;
+      overflow: hidden;
+      position: relative;
+    }
+    .bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #B565A7 0%, #C084FC 100%);
+      border-radius: 999px;
+      transition: width 0.4s ease;
+    }
+    .bar-note {
+      font-size: 12px;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .b-pending { background: var(--amber-soft); color: var(--amber); border: 1px solid #FDE68A; }
+    .b-todo { background: var(--slate-soft); color: var(--slate); border: 1px solid #CBD5E1; }
+    .b-done { background: var(--green-soft); color: var(--green); border: 1px solid #A7F3D0; }
+    .section-title {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    th, td {
+      padding: 10px 8px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 600;
+      background: #F9FAFB;
+    }
+    tr:last-child td { border-bottom: 0; }
+    .mini-bar {
+      width: 96px;
+      height: 8px;
+      background: #E5E7EB;
+      border-radius: 999px;
+      overflow: hidden;
+      display: inline-block;
+      vertical-align: middle;
+      margin-right: 6px;
+    }
+    .mini-fill {
+      height: 100%;
+      background: var(--brand);
+      border-radius: 999px;
+    }
+    .footer-note {
+      font-size: 12px;
+      color: var(--muted);
+      text-align: center;
+      padding-top: 6px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="header">
+      <div class="title-area">
+        <h1>07《其實我想說》工程進度儀表板</h1>
+        <p>資料基準：2026-12-17 13:24（Asia/Taipei）｜目標上線日：2026-12-30｜每 10 分鐘更新口徑</p>
+      </div>
+      <div class="live-pill">
+        <span class="dot"></span>
+        <span>衝刺工程進行中（W07-01 待驗收）</span>
+      </div>
+    </header>
+
+    <section class="hero-bar-card">
+      <div class="bar-head">
+        <div>
+          <strong style="font-size:15px;">全案完工進度（依 150 個唯一題號）</strong>
+          <div style="font-size:12px;color:#6B7280;margin-top:2px;">嚴格區分「澄心獨立驗收通過（0%）」與「已交付待驗收之題目（6.7%）」</div>
+        </div>
+        <div style="text-align:right;">
+          <span style="font-size:32px;font-weight:800;color:#B565A7;">6.7%</span>
+          <span style="font-size:12px;color:#6B7280;display:block;">已交付待驗收 10 / 150 題</span>
+        </div>
+      </div>
+      <div class="bar-track" aria-label="已交付待驗收進度 6.7%">
+        <div class="bar-fill" style="width: 6.7%;"></div>
+      </div>
+      <div class="bar-note">
+        <span>● <strong>正式驗收通過（DONE）</strong>：0 / 150 題（0.0%）</span>
+        <span>● <strong>已交付待驗收（W07-01）</strong>：10 / 150 題（6.7%）</span>
+        <span>● <strong>後續待派工（W07-02～W07-10）</strong>：140 / 150 題（93.3%）</span>
+      </div>
+    </section>
+
+    <section class="grid-kpi">
+      <div class="card">
+        <div class="kpi-label">已交付待驗收工作包</div>
+        <div class="kpi-value brand">1 / 10</div>
+        <div class="kpi-sub">W07-01 三端（E1/E2/E3）均已交件</div>
+      </div>
+      <div class="card">
+        <div class="kpi-label">已驗收結案指令</div>
+        <div class="kpi-value">1 份</div>
+        <div class="kpi-sub">GIL-001 身分驗證完成；GIL-002~004 待驗</div>
+      </div>
+      <div class="card">
+        <div class="kpi-label">目前關鍵阻塞</div>
+        <div class="kpi-value" style="color:#B45309;">1 項</div>
+        <div class="kpi-sub">E3 環境缺 Docker（真三服務未實跑）</div>
+      </div>
+      <div class="card">
+        <div class="kpi-label">距離 12/30 目標</div>
+        <div class="kpi-value">13 天</div>
+        <div class="kpi-sub">由林澄心 5 分鐘／10 分鐘排程監控</div>
+      </div>
+    </section>
+
+    <section class="card" style="overflow-x:auto;">
+      <div class="section-title">
+        <span>知妍三端（E1／E2／E3）當前狀態</span>
+        <span class="badge b-pending">待澄心獨立重現與 X4 跨端對照</span>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>工程端</th>
+            <th>負責範圍</th>
+            <th>當前單元與版本</th>
+            <th>最後實質推進</th>
+            <th>狀態</th>
+            <th>重點成果與缺口</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>E1（一號）</strong></td>
+            <td>前台會員殼（Next.js）</td>
+            <td>W07-01 候選 v001</td>
+            <td>12:58</td>
+            <td><span class="badge b-pending">已交付待驗收</span></td>
+            <td>150 題中主責/協作 115 題（首包 5 題）；build/TS 0 錯、89+46 PASS；待真實 Safari/軟鍵盤與澄心複驗。</td>
+          </tr>
+          <tr>
+            <td><strong>E2（二號）</strong></td>
+            <td>後台管理殼（ADMIN）</td>
+            <td>W07-01 候選 v0.2</td>
+            <td>13:07</td>
+            <td><span class="badge b-pending">已交付待驗收</span></td>
+            <td>已修 390px 溢出與 503 重讀鎖；單元 7/7、瀏覽器 20/20、40 張 PNG；待正式 RBAC/DB 與澄心複驗。</td>
+          </tr>
+          <tr>
+            <td><strong>E3（三號）</strong></td>
+            <td>資料庫、API 與整合</td>
+            <td>W07-01 候選 v0.2</td>
+            <td>13:00</td>
+            <td><span class="badge b-pending">已交付待驗收</span></td>
+            <td>Node 11/11、原生 PG SQL 10 斷言、PGlite 物理備份還原 PASS；缺 Docker（exit 69），真三服務未測。</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="card" style="overflow-x:auto;">
+      <div class="section-title">
+        <span>十個工程包（W07-01 ～ W07-10）題目分布與進度</span>
+        <span style="font-size:12px;color:#6B7280;">總計 150 個唯一題號（10+19+18+16+16+5+4+18+39+5）</span>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>工作包</th>
+            <th>題目數</th>
+            <th>目前狀態</th>
+            <th>交付進度</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>W07-01</strong>（首包骨架、契約、殼與隔離）</td>
+            <td>10 題</td>
+            <td><span class="badge b-pending">已交付待驗收</span></td>
+            <td><span class="mini-bar"><span class="mini-fill" style="width:100%;"></span></span>100%（待驗）</td>
+          </tr>
+          <tr><td><strong>W07-02</strong></td><td>19 題</td><td><span class="badge b-todo">待派工</span></td><td><span class="mini-bar"><span class="mini-fill" style="width:0%;"></span></span>0%</td></tr>
+          <tr><td><strong>W07-03</strong></td><td>18 題</td><td><span class="badge b-todo">待派工</span></td><td><span class="mini-bar"><span class="mini-fill" style="width:0%;"></span></span>0%</td></tr>
+          <tr><td><strong>W07-04</strong></td><td>16 題</td><td><span class="badge b-todo">待派工</span></td><td><span class="mini-bar"><span class="mini-fill" style="width:0%;"></span></span>0%</td></tr>
+          <tr><td><strong>W07-05</strong></td><td>16 題</td><td><span class="badge b-todo">待派工</span></td><td><span class="mini-bar"><span class="mini-fill" style="width:0%;"></span></span>0%</td></tr>
+          <tr><td><strong>W07-06</strong></td><td>5 題</td><td><span class="badge b-todo">待派工</span></td><td><span class="mini-bar"><span class="mini-fill" style="width:0%;"></span></span>0%</td></tr>
+          <tr><td><strong>W07-07</strong></td><td>4 題</td><td><span class="badge b-todo">待派工</span></td><td><span class="mini-bar"><span class="mini-fill" style="width:0%;"></span></span>0%</td></tr>
+          <tr><td><strong>W07-08</strong></td><td>18 題</td><td><span class="badge b-todo">待派工</span></td><td><span class="mini-bar"><span class="mini-fill" style="width:0%;"></span></span>0%</td></tr>
+          <tr><td><strong>W07-09</strong></td><td>39 題</td><td><span class="badge b-todo">待派工</span></td><td><span class="mini-bar"><span class="mini-fill" style="width:0%;"></span></span>0%</td></tr>
+          <tr><td><strong>W07-10</strong></td><td>5 題</td><td><span class="badge b-todo">待派工</span></td><td><span class="mini-bar"><span class="mini-fill" style="width:0%;"></span></span>0%</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <div class="footer-note">
+      07《其實我想說》工程進度儀表板 v1.0｜依《執行中工程敘述-07衝刺工程-知妍三端.md》與 E1/E2/E3 最新交付索引彙整
+    </div>
+  </div>
+</body>
+</html>
